@@ -39,7 +39,7 @@ services:
       - TZ=${TIMEZONE}
     volumes:
       - ${VOLUMES_PATH}/media-services/jellyfin:/config
-      - ${VOLUMES_PATH}/media-services/jellyfin-cache:/cache
+      - ${VOLUMES_PATH}/media-services/jellyfin/cache:/cache
       - ${MEDIA_HDD_PATH}/series:/data/tvshows
       - ${MEDIA_HDD_PATH}/movies:/data/movies
     ports:
