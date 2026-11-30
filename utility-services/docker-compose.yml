@@ -212,7 +212,7 @@ services:
       - PGADMIN_DEFAULT_EMAIL=${PGADMIN_EMAIL}
       - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PASSWORD}
     volumes:
-      - pgadmin_data:/var/lib/pgadmin
+      - ${VOLUMES_PATH}/utility-services/pgadmin:/var/lib/pgadmin
     restart: unless-stopped
     networks:
       - utility-services
@@ -341,6 +341,3 @@ services:
     restart: unless-stopped
     networks:
       - utility-services
-
-volumes:
-  pgadmin_data:
