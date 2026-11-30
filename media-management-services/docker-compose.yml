@@ -350,6 +350,8 @@ services:
       - LOG_HTML=${LOG_HTML}
       - CAPTCHA_SOLVER=${CAPTCHA_SOLVER}
       - TZ=${TIMEZONE}
+    volumes:
+      - ${VOLUMES_PATH}/media-management-services/flaresolverr/config:/config
     restart: unless-stopped
     networks:
       - media-management-services
