@@ -143,6 +143,7 @@ services:
       - 8086:8086
     volumes:
       - ${VOLUMES_PATH}/utility-services/scrutiny/influxdb:/var/lib/influxdb2
+      - ${VOLUMES_PATH}/utility-services/scrutiny/influxdb-config:/etc/influxdb2
     restart: unless-stopped
     networks:
       - utility-services
