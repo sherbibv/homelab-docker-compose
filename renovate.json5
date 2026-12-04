@@ -5,6 +5,12 @@
   ],
   "packageRules": [
     {
+      "description": "Keep Authentik on PostgreSQL 18 until an explicit database migration",
+      "matchFileNames": ["network-services/docker-compose.yml"],
+      "matchPackageNames": ["docker.io/library/postgres"],
+      "allowedVersions": ">=18 <19"
+    },
+    {
       "matchPackageNames": [
         "/^linuxserver\\/qbittorrent/"
       ],
