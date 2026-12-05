@@ -300,7 +300,6 @@ services:
   wizarr:
     container_name: wizarr
     image: ghcr.io/wizarrrr/wizarr:v2026.12.0
-    # Host firewall permits this backend port only from Traefik (10.69.2.2).
     ports:
       - "${SERVER_IP}:5690:5690"
     environment:
