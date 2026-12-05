@@ -302,7 +302,7 @@ services:
     image: ghcr.io/wizarrrr/wizarr:v2026.12.0
     # Host firewall permits this backend port only from Traefik (10.69.2.2).
     ports:
-      - "10.69.2.1:5690:5690"
+      - "${SERVER_IP}:5690:5690"
     environment:
       - PUID=1000
       - PGID=1000
