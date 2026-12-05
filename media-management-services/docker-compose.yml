@@ -306,7 +306,7 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=${TIMEZONE}
-      - DISABLE_BUILTIN_AUTH=true
+      - DISABLE_BUILTIN_AUTH=false
       - TRUST_PROXY_HEADERS=true
     volumes:
       - ${VOLUMES_PATH}/media-management-services/wizarr3/database:/data/database
