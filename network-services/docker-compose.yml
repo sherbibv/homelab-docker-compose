@@ -90,7 +90,6 @@ services:
       - ${VOLUMES_PATH}/network-services/traefik/acme.json:/acme.json
       - ${VOLUMES_PATH}/network-services/traefik/config:/config
       - ${VOLUMES_PATH}/network-services/traefik/logs/:/var/log/traefik/
-      - ${VOLUMES_PATH}/network-services/traefik/plugins-local:/plugins-local:ro
       - ${VOLUMES_PATH}/network-services/traefik/ddns-state:/var/lib/traefik-ddns-state
     restart: always
     networks:
