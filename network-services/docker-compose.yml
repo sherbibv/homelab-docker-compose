@@ -78,8 +78,6 @@ services:
     ports:
       - 80:80
       - 443:443
-      - 9981:9981  # tvheadend webui
-      - 9982:9982  # tvheadend stream
     environment:
       - CF_API_EMAIL=${CF_EMAIL}
       - CF_DNS_API_TOKEN=${CF_DNS_API_TOKEN}
@@ -102,9 +100,6 @@ services:
       start_period: 5s
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.traefik.entrypoints=http"
-      - "traefik.http.routers.traefik.rule=Host(`${TRAEFIK_SUBDOMAIN}.local.${DOMAIN_URL}`)"
-      - "traefik.http.routers.traefik.middlewares=traefik-https-redirect"
       - "traefik.http.routers.traefik-secure.entrypoints=https"
       - "traefik.http.routers.traefik-secure.rule=Host(`${TRAEFIK_SUBDOMAIN}.local.${DOMAIN_URL}`)"
       - "traefik.http.routers.traefik-secure.middlewares=traefik-auth"
@@ -114,8 +109,6 @@ services:
       - "traefik.http.routers.traefik-secure.tls.domains[0].sans=*.${DOMAIN_URL},*.local.${DOMAIN_URL}"
       - "traefik.http.routers.traefik-secure.service=api@internal"
       - "traefik.http.middlewares.traefik-auth.basicauth.users=${BASIC_AUTH}"
-      - "traefik.http.middlewares.traefik-https-redirect.redirectscheme.scheme=https"
-      - "traefik.http.middlewares.sslheader.headers.customrequestheaders.X-Forwarded-Proto=https"
 
   crowdsec:
     image: crowdsecurity/crowdsec:v1.8.2
