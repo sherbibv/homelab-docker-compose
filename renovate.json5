@@ -1,72 +1,44 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-"config:recommended"
-  ],
+  "extends": ["config:recommended"],
   "packageRules": [
     {
-      "description": "Keep Authentik on PostgreSQL 19 after the verified 18-to-19 migration",
+      "description": "Keep Authentik on PostgreSQL 19 Alpine without digest pinning",
+      "matchDatasources": ["docker"],
       "matchFileNames": ["network-services/docker-compose.yml"],
       "matchPackageNames": ["docker.io/library/postgres"],
-      "allowedVersions": ">=19 <20"
+      "allowedVersions": "/^19(?:\\.[0-9]+)*-alpine$/",
+      "pinDigests": false
     },
     {
-      "matchPackageNames": [
-        "/^linuxserver\\/qbittorrent/"
-      ],
-      "allowedVersions": "/^(?:[1-9]|10)\\.(\\d+\\.)*\\d+$/"
+      "description": "Use qBittorrent application versions; exclude misleading historical 14.x tags",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["linuxserver/qbittorrent"],
+      "allowedVersions": "/^(?:[1-9]|10)\\.[0-9]+\\.[0-9]+$/"
     },
     {
-      "versioning": "regex:^(?<compatibility>.*(\d+\.)?)(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)?$",
-      "matchPackageNames": [
-        "/^lscr.io\/linuxserver\//"
-      ]
+      "description": "Use Tautulli application versions rather than historical calendar tags",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["linuxserver/tautulli"],
+      "allowedVersions": "/^[0-9]{1,3}\\.[0-9]+\\.[0-9]+$/"
     },
     {
-      "versioning": "regex:^(?<compatibility>.*(\d+\.)?)(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)?$",
-      "allowedVersions": "/^(\d{1,3}\.)(\d*\.)*\d*$/",
-      "matchPackageNames": [
-        "/^linuxserver\/overseerr/"
-      ]
+      "description": "Use Changedetection application versions; exclude historical date-sized patches",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["linuxserver/changedetection.io"],
+      "allowedVersions": "/^[0-9]{1,3}\\.[0-9]+\\.[0-9]{1,3}$/"
     },
     {
-      "versioning": "regex:^(?<compatibility>.*(\d+\.)?)(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)?$",
-      "allowedVersions": "/^(\d{1,3}\.)(\d*\.)*\d*$/",
-      "matchPackageNames": [
-        "/^linuxserver\/tautulli/"
-      ]
+      "description": "Track PlexTraktSync application releases and LinuxServer rebuilds",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["lscr.io/linuxserver-labs/plextraktsync"],
+      "versioning": "regex:^(?<major>[0-9]+)\\.(?<minor>[0-9]+)\\.(?<patch>[0-9]+)-ls(?<build>[0-9]+)$"
     },
     {
-      "versioning": "regex:^(?<compatibility>.*(\d+\.)?)(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(ls(?<build>\d+))?$",
-      "matchPackageNames": [
-        "/^lscr.io\/linuxserver-labs\/plextraktsync/"
-      ]
-    },
-    {
-      "versioning": "regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-nbxyz(?<digest>\d+)$",
-      "matchPackageNames": [
-        "/^ghcr\.io\/netbootxyz\/netbootxyz/"
-      ]
-    },
-    {
-      "versioning": "regex:^(?<compatibility>.*(\d+\.)?)(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)?$",
-      "allowedVersions": "/^(\d{1,2}\.)(\d*\.)*\d*$/",
-      "matchPackageNames": [
-        "/^linuxserver\/deluge/"
-      ]
-    },
-    {
-      "versioning": "regex:^(?<compatibility>.*(\d+\.)?)(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)?$",
-      "matchPackageNames": [
-        "/^linuxserver\/jellyfin/"
-      ]
-    },
-    {
-      "versioning": "regex:^(?<compatibility>.*(\d+\.)?)(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)?$",
-      "allowedVersions": "/^(\d{1,3}\.)(\d*\.)*\d{1,3}$/",
-      "matchPackageNames": [
-        "/^linuxserver\/changedetection.io/"
-      ]
+      "description": "Track Netbootxyz application releases and image rebuilds",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/netbootxyz/netbootxyz"],
+      "versioning": "regex:^(?<major>[0-9]+)\\.(?<minor>[0-9]+)\\.(?<patch>[0-9]+)-nbxyz(?<build>[0-9]+)$"
     }
   ]
 }
