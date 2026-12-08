@@ -111,7 +111,7 @@ services:
       - "traefik.http.middlewares.traefik-auth.basicauth.users=${BASIC_AUTH}"
 
   crowdsec:
-    image: crowdsecurity/crowdsec:v1.8.2
+    image: crowdsecurity/crowdsec:v1.8.3
     container_name: crowdsec
     security_opt:
       - no-new-privileges=true
