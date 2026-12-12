@@ -129,7 +129,7 @@ services:
       start_period: 60s
 
   plextraktsync:
-    image: lscr.io/linuxserver-labs/plextraktsync:0.35.24-ls225
+    image: lscr.io/linuxserver-labs/plextraktsync:0.36.0-ls226
     container_name: plextraktsync
     environment:
       - PUID=1000
