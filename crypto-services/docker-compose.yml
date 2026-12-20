@@ -1,6 +1,6 @@
 services:
   mysterium-node:
-    image: mysteriumnetwork/myst:1.41.1-alpine
+    image: mysteriumnetwork/myst:1.43.2-alpine
     container_name: mysterium-node
     ports:
       - 4449:4449
